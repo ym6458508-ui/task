@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Order #{{ order.pk }}</h1>
+<p>Product: <a href="{% url 'product_detail' order.product.pk %}">{{ order.product.name }}</a></p>
+<p>Quantity: {{ order.quantity }}</p>
+<p>Ordered at: {{ order.ordered_at }}</p>
+
+<a href="{% url 'order_update' order.pk %}">Edit</a> |
+<a href="{% url 'order_delete' order.pk %}">Cancel Order</a>
+{% endblock %}

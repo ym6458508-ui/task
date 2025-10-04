@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% if object %}Edit Order{% else %}Place Order{% endif %}</h1>
+{% if not object %}
+  <p>Ordering: <strong>{{ product.name }}</strong> (available: {{ product.stock }})</p>
+{% endif %}
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

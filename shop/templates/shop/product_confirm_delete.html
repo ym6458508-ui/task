@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Confirm delete</h1>
+<p>Delete "{{ object }}"?</p>
+<form method="post">{% csrf_token %}
+  <button type="submit">Yes, delete</button>
+  <a href="{% url 'product_list' %}">Cancel</a>
+</form>
+{% endblock %}

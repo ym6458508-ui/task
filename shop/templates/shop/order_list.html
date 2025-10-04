@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My Orders</h1>
+<ul>
+  {% for o in orders %}
+    <li>
+      <a href="{% url 'order_detail' o.pk %}">Order #{{ o.pk }}</a> - {{ o.product.name }} x{{ o.quantity }} ({{ o.ordered_at }})
+    </li>
+  {% empty %}
+    <li>You have no orders.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
